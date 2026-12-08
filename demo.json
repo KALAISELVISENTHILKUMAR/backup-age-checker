@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-12-08T12:00:00Z",
+  "max_age_hours": 24,
+  "backups": [
+    {
+      "resource": "demo-db",
+      "last_success": "2026-12-08T08:00:00Z"
+    },
+    {
+      "resource": "demo-files",
+      "last_success": "2026-12-06T12:00:00Z"
+    }
+  ]
+}
