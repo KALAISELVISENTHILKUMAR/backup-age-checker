@@ -1,0 +1,6 @@
+{
+  "targets": [
+    {"name":"nightly-db-export","path":"nightly-db.backup","max_age_seconds":86400},
+    {"name":"application-settings","path":"settings.backup","max_age_seconds":86400}
+  ]
+}
