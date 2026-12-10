@@ -74,6 +74,8 @@ It does not read backup contents, enumerate directories, connect to a service, c
 
 ## Browser interface
 
+[Open Backup Age Checker](https://kalaiselvisenthilkumar.github.io/backup-age-checker/) or [view hosted tests](https://github.com/KALAISELVISENTHILKUMAR/backup-age-checker/actions/runs/48583853870).
+
 This interface checks the modification time of a file you choose. It uses no network data, does not upload files, and stores no file information when the tab closes. The one-time file snapshot works in ordinary browsers; live watching requires a supported Chromium browser and explicit read permission. Keep the tab open and reselect the file when the browser loses its handle after a replacement. A browser tab does not replace the terminal service watcher.
 
 For a local preview, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. Run browser logic tests with `node --test docs/test.mjs`. The public repository never needs actual backup names or timestamps.
