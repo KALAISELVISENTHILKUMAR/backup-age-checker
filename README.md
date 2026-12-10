@@ -1,6 +1,6 @@
 # Backup Age Checker
 
-Check whether each synthetic backup record meets a recovery-point freshness target. This is an AI-assisted starter with synthetic sample data, not a deployed service.
+Check how old a backup file is. The terminal monitor detects when a file goes stale and when it recovers. The [browser interface source](docs/index.html) can check real user-selected file metadata without reading file contents.
 
 ## Requirements and setup
 
@@ -70,3 +70,10 @@ wait "$watch_pid"
 ```
 
 It does not read backup contents, enumerate directories, connect to a service, change permissions or run backups. Target paths must be explicit relative regular files with no symlink traversal. Keep the selected local directory under trusted operator control; this is not a filesystem sandbox against hostile concurrent changes. Modification time is not proof that an export completed successfully or can be restored. An exporter should use atomic replacement, and teams still need separate integrity/restore tests. Runs and CLI tests were verified on local synthetic file fixtures, not real infrastructure.
+
+
+## Browser interface
+
+This interface checks the modification time of a file you choose. It uses no network data, does not upload files, and stores no file information when the tab closes. The one-time file snapshot works in ordinary browsers; live watching requires a supported Chromium browser and explicit read permission. Keep the tab open and reselect the file when the browser loses its handle after a replacement. A browser tab does not replace the terminal service watcher.
+
+For a local preview, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. Run browser logic tests with `node --test docs/test.mjs`. The public repository never needs actual backup names or timestamps.
